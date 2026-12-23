@@ -1,0 +1,113 @@
+.list-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.chip:hover { background-color: var(--color-surface-container); }
+
+.chip--active,
+.chip--active:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+}
+
+.chip-badge { font-size: 13px; font-weight: 700; color: var(--color-error); }
+.chip--active .chip-badge { color: inherit; }
+
+.list-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--spacing-md);
+}
+
+.text-btn {
+  min-height: 36px;
+  padding: 0 var(--spacing-sm);
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.text-btn:hover { background-color: var(--color-surface-container); }
+
+.sort-select {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--color-primary);
+}
+
+.sort-select select {
+  min-height: 36px;
+  padding: 0 var(--spacing-sm);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.notice-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 4px var(--spacing-sm) 4px var(--spacing-md);
+  min-height: 48px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-secondary-container);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.notice-bar > span { flex: 1; }
+
+.notice-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: none;
+  color: var(--color-on-surface-variant);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

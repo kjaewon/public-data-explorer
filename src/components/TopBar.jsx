@@ -2,7 +2,7 @@ import React from 'react';
 import { Search, Database, Menu, RefreshCw } from 'lucide-react';
 import './TopBar.css';
 
-const TopBar = ({ searchInput, onSearchChange, onSearchSubmit, onMenuClick, onRefresh }) => {
+const TopBar = ({ searchInput, onSearchChange, onSearchSubmit, onMenuClick, onRefresh, baseDate }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     onSearchSubmit();
@@ -18,6 +18,7 @@ const TopBar = ({ searchInput, onSearchChange, onSearchSubmit, onMenuClick, onRe
           <Database className="logo-icon" size={24} />
           <h1 className="logo-text">Public Data Explorer</h1>
         </div>
+        {baseDate && <span className="base-date">{baseDate} 기준</span>}
         <button className="refresh-btn" onClick={onRefresh} aria-label="데이터 새로고침" title="데이터 새로고침">
           <RefreshCw size={16} />
         </button>
@@ -28,6 +29,7 @@ const TopBar = ({ searchInput, onSearchChange, onSearchSubmit, onMenuClick, onRe
             type="text"
             className="search-input"
             placeholder="데이터 목록 검색..."
+            aria-label="데이터 목록 검색"
             value={searchInput}
             onChange={(e) => onSearchChange(e.target.value)}
           />
