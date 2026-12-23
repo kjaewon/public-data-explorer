@@ -8,25 +8,6 @@
   flex-shrink: 0;
 }
 
-.grid-header {
-  padding: var(--spacing-md);
-  border-bottom: 1px solid var(--color-outline-variant);
-  background-color: var(--color-surface-container-low);
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-md);
-}
-
-.grid-loading-indicator {
-  font-size: 12px;
-  color: var(--color-on-surface-variant);
-}
-
-.table-loading {
-  opacity: 0.5;
-  transition: opacity 0.15s;
-}
-
 .total-count {
   font-size: 14px;
   color: var(--color-on-surface-variant);
@@ -38,6 +19,7 @@
 
 .table-wrapper {
   width: 100%;
+  overflow-x: auto;
 }
 
 .data-table {
@@ -79,6 +61,43 @@
   text-overflow: ellipsis;
 }
 
+.row-title {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-star { margin-right: 6px; vertical-align: -2px; color: #8a5200; }
+
+.status { margin-right: 6px; font-weight: 700; color: var(--color-secondary); }
+.status--new { color: #00695c; }
+.status--unseen { color: var(--color-error); }
+
+.sort-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.sort-header:hover,
+.sort-header--active { color: var(--color-primary); }
+
+.col-date { white-space: nowrap; }
+
+.data-table th.col-num,
 .col-num {
   text-align: right;
   font-family: var(--font-label);
@@ -148,15 +167,15 @@
 
   .data-table td::before {
     content: attr(data-label);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--color-on-surface-variant);
-    min-width: 48px;
+    min-width: 56px;
     flex-shrink: 0;
   }
 
   .data-table td.col-title {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--color-primary);
     white-space: normal;
@@ -173,6 +192,14 @@
 
   .data-table td.col-num {
     text-align: left;
+  }
+
+  .data-table td.empty-state {
+    display: block;
+  }
+
+  .data-table td.empty-state::before {
+    content: none;
   }
 
 }

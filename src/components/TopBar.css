@@ -67,6 +67,12 @@
   white-space: nowrap;
 }
 
+.base-date {
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+}
+
 .search-form {
   flex-shrink: 0;
 }
@@ -132,8 +138,27 @@
     display: none;
   }
 
+  .logo-container {
+    display: none;
+  }
+
+  .base-date {
+    font-size: 12px;
+    white-space: normal;
+    max-width: 72px;
+    word-break: keep-all;
+  }
+
+  .search-form {
+    flex: 1;
+    min-width: 0;
+  }
+
   .search-container {
     width: auto;
-    flex: 1;
+  }
+
+  .search-input {
+    min-width: 0;
   }
 }

@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { ChevronDown, ChevronUp, Filter, Search, X } from 'lucide-react';
+import { PERIODS } from '../lib/query';
 import './Sidebar.css';
 
 const FilterGroup = ({ title, options, selected, onChange, searchable = false }) => {
@@ -168,7 +169,32 @@ const CategoryFilterGroup = ({ title, options, selected, onChange }) => {
   );
 };
 
-const Sidebar = ({ isOpen, onClose, filters, selectedFilters, onFilterChange, onCategoryChange, onClearFilters }) => {
+const PeriodFilterGroup = ({ value, onChange, baseDate }) => (
+  <div className="filter-group">
+    <div className="filter-header filter-header--static">
+      <span className="filter-title">최근 수정 기간</span>
+    </div>
+    <div className="period-options">
+      {PERIODS.map(p => (
+        <button
+          key={p.id}
+          type="button"
+          className={`period-btn${value === p.id ? ' period-btn--active' : ''}`}
+          aria-pressed={value === p.id}
+          onClick={() => onChange(value === p.id ? null : p.id)}
+        >
+          {p.label}
+        </button>
+      ))}
+    </div>
+    {baseDate && <p className="period-note">데이터 기준일 {baseDate}부터 거꾸로 셉니다.</p>}
+  </div>
+);
+
+const Sidebar = ({
+  isOpen, onClose, filters, baseDate, selectedFilters,
+  onFilterChange, onCategoryChange, onPeriodChange, onClearFilters,
+}) => {
   return (
     <aside className={`sidebar${isOpen ? ' sidebar--open' : ''}`}>
       <div className="sidebar-header">
@@ -184,6 +210,7 @@ const Sidebar = ({ isOpen, onClose, filters, selectedFilters, onFilterChange, on
         </div>
       </div>
       <div className="sidebar-content">
+        <PeriodFilterGroup value={selectedFilters.period} onChange={onPeriodChange} baseDate={baseDate} />
         <FilterGroup
           title="목록유형"
           options={filters.types}
