@@ -31,3 +31,9 @@ dist-ssr
 *.sw?
 supabase/.branches
 supabase/.temp
+.vercel
+.env*
+!.env.example
+
+# 내보낸 CSV (scripts/export_csv*.js 결과, 최대 110MB)
+datasets_export*.csv
